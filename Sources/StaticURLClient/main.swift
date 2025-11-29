@@ -1,8 +1,9 @@
 import StaticURL
+import Foundation
 
 let a = 17
 let b = 25
 
-let (result, code) = #stringify(a + b)
+let url = #staticURL("https://example.com")
 
-print("The value \(result) was produced by the code \"\(code)\"")
+print("The value \(url) was produced.")

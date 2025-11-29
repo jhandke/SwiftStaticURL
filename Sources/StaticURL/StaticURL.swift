@@ -1,11 +1,8 @@
-// The Swift Programming Language
-// https://docs.swift.org/swift-book
+import Foundation
 
-/// A macro that produces both a value and a string containing the
-/// source code that generated the value. For example,
+/// A macro that produces a checked Foundation.URL object. For example,
 ///
-///     #stringify(x + y)
+///         #staticURL("https://example.com")
 ///
-/// produces a tuple `(x + y, "x + y")`.
 @freestanding(expression)
-public macro stringify<T>(_ value: T) -> (T, String) = #externalMacro(module: "StaticURLMacros", type: "StringifyMacro")
+public macro staticURL(_ value: StaticString) -> URL = #externalMacro(module: "StaticURLMacros", type: "StaticURLMacro")
